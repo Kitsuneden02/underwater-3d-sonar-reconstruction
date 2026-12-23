@@ -31,7 +31,7 @@ This work presents an end-to-end architecture combining **asynchronous multi-sen
 
 ## 1. Multi-Sensor Fusion & State Estimation Architecture
 
-To estimate the 6-DOF pose of the ROV in GPS-denied tunnels, custom **ROS 2 Jazzy** sensor translation, covariance adaptation, and TF/odometry contingency nodes were implemented in **Python and C++** (`dvl_translator`, `depth_republisher`, `pose_to_tf`, `lvl2_controlled_odom`, `lvl3_rail_odom`), feeding a dual **Extended Kalman Filter (EKF)** and **Unscented Kalman Filter (UKF)** architecture (`robot_localization`) operating in parallel over the same 15-dimensional state vector:
+To estimate the 6-DOF pose of the ROV in GPS-denied tunnels, custom **ROS 2 Jazzy** sensor translation, covariance adaptation, and TF/odometry contingency nodes were implemented in **Python** (`dvl_translator`, `depth_republisher`, `pose_to_tf`, `lvl2_controlled_odom`, `lvl3_rail_odom`), feeding a dual **Extended Kalman Filter (EKF)** and **Unscented Kalman Filter (UKF)** architecture (`robot_localization`) operating in parallel over the same 15-dimensional state vector:
 
 $$\mathbf{x} = [x, y, z, \phi, \theta, \psi, v_x, v_y, v_z, \omega_x, \omega_y, \omega_z, a_x, a_y, a_z]^T$$
 
